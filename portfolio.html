@@ -4,230 +4,128 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>STEO — Selected Works Archive</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#000;--bg:#fff;--sub:#6b6b6b;--line:#000;--soft:#ececec;--pad:28px;--sans:'Inter','Helvetica Neue',Arial,sans-serif}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
-:root {
-  --bg-app: #f2f2f7; 
-  --bg-card:#ffffff;
-  --bg2:    #e5e5ea;
-  --ink:    #1d1d1f;
-  --sub:    #6e6e73;
-  --dim:    #aeaeb2;
-  --line:   rgba(0,0,0,0.05);
-  --sans:   'Inter', -apple-system, 'Helvetica Neue', sans-serif;
-  --ease:   cubic-bezier(.25,.1,.25,1);
-  --max-w:  1040px;
-}
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;color:#000;transition:color .2s}
+.nav.light{color:#fff}
+.nav.solid{color:#000;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.04em}
+.nav-links{display:flex;gap:28px;font-size:14px;font-weight:500}
+.nav-links a:hover{text-decoration:underline;text-underline-offset:4px}
 
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg-app);
-  color: var(--ink);
-  font-family: var(--sans);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
+/* HERO */
 
-/* ════════════════════════ NAV ════════════════════════ */
-.nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-  height: 52px;
-  background: rgba(242, 242, 247, 0.88);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--line);
-  display: flex; align-items: center;
-  padding: 0 32px;
-  justify-content: space-between;
-}
-.brand { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+/* SECTION HEAD */
 
-/* ════════════════════════ HERO ════════════════════════ */
-.hero {
-  padding: 140px 32px 60px;
-  max-width: var(--max-w);
-  margin: 0 auto;
-}
-.hero-eyebrow { 
-  font-size: 11px; font-weight: 500; color: var(--dim); 
-  text-transform: uppercase; letter-spacing: .08em; margin-bottom: 24px; 
-}
-.hero h1 { 
-  font-size: clamp(40px, 6vw, 72px); font-weight: 300; 
-  line-height: 1.05; letter-spacing: -.03em; margin-bottom: 24px; 
-}
-.hero p { 
-  font-size: 17px; line-height: 1.6; color: var(--sub); 
-  font-weight: 300; max-width: 460px; 
-}
+/* STACK: 一张盖一张 */
+.stack{position:relative;margin-bottom:-100vh;margin-bottom:-100svh}
+.sc{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#fff}
+.sp{height:120vh}.sp.short{height:50vh}.sp.last{height:220vh}
+.sc .in{position:absolute;inset:0;color:#fff;transform-origin:50% 100%;will-change:transform}
+.sc.intro .in{color:#000;background:#fff}
+.sc .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1);will-change:transform}
+.sc .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0) 70%);opacity:0}
+.sc .tag{position:absolute;top:72px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;font-size:13px;font-weight:500}
+.sc .copy{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);display:flex;flex-direction:column;gap:26px}
+.sc:not(.intro) .copy{opacity:0}
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.sc h2{font-weight:800;letter-spacing:-.07em;line-height:.8;margin-left:-.04em}
+.sc.intro .copy{top:110px;justify-content:space-between}
+.sc .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.sc p{font-size:15px;line-height:1.5;max-width:38ch}
+.sc.intro .sub{margin-left:auto;display:flex;flex-direction:column;gap:12px}
+.sc .note{font-size:13px;opacity:.55}
+.open{background:#fff;color:#000;padding:13px 26px;font-size:15px;font-weight:500}
+.open:hover{background:#000;color:#fff}
+.after{position:relative;z-index:5;background:var(--bg)}
+/* SEASON HEAD */
+.sec-head{display:flex;justify-content:space-between;align-items:flex-start;padding:22px var(--pad) 6px;border-top:1px solid var(--line)}
+.sec-head h2{font-size:clamp(56px,13vw,220px);font-weight:800;letter-spacing:-.07em;line-height:.8}
+.sec-head span{font-size:14px;font-weight:500}
+.grid.idx .card:nth-child(even){margin-top:80px}
+.grid.idx .card:nth-child(odd) .poster{aspect-ratio:3/4}
+/* SEASON STRIP */
+.strip{position:sticky;top:56px;z-index:100;background:var(--bg);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+.strip-in{display:flex;gap:30px;overflow-x:auto;padding:0 var(--pad);scrollbar-width:none}
+.strip-in::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:14px 0 12px;font-size:14px;font-weight:500;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab:focus{outline:none}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);border-bottom-color:var(--ink)}
 
-/* ════════════════════════ YEAR STRIP ════════════════════════ */
-.year-strip-wrap {
-  position: sticky; top: 52px; z-index: 100;
-  background: rgba(242, 242, 247, 0.9);
-  backdrop-filter: saturate(180%) blur(16px);
-  -webkit-backdrop-filter: saturate(180%) blur(16px);
-  border-bottom: 1px solid var(--line);
-}
-.year-strip-container {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 0 32px;
-}
-.year-strip {
-  display: flex; gap: 8px; overflow-x: auto;
-  padding: 12px 0;
-  scrollbar-width: none;
-}
-.year-strip::-webkit-scrollbar { display: none; }
-.year-pill {
-  flex-shrink: 0; padding: 6px 16px; border-radius: 100px;
-  font-size: 13px; font-weight: 400; color: var(--sub);
-  border: none; background: none; cursor: pointer;
-  transition: all .2s var(--ease);
-}
-.year-pill:hover { color: var(--ink); background: rgba(0,0,0,0.04); }
-.year-pill.active { background: var(--ink); color: #fff; }
+/* GRID + CARDS */
+.grid{display:grid;gap:40px var(--pad);padding:8px var(--pad) 96px}
+.grid.idx{grid-template-columns:repeat(4,1fr);padding-top:32px}
+.card{display:block;text-align:left;width:100%}
+.poster{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--soft)}
+.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.card:hover .poster img{transform:scale(1.035)}
+.soon .poster{display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--sub)}
+.soon{cursor:default}
+.meta{padding-top:14px;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.meta b{font-size:19px;font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.card:not(.soon):hover .meta b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.meta small{font-size:13px;color:var(--sub);white-space:nowrap}
 
-/* ════════════════════════ SECTION ════════════════════════ */
-.year-section { padding: 100px 0 40px; }
-.year-header { max-width: var(--max-w); margin: 0 auto 40px; padding: 0 32px; }
-.year-num { font-size: clamp(60px, 8vw, 90px); font-weight: 300; letter-spacing: -.04em; line-height: 1; }
+/* DETAIL */
+.ov{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.ov.open{opacity:1;visibility:visible}
+.stage{position:relative;background:var(--soft);min-height:0;border-right:1px solid var(--line)}
+.slider{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slider::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;padding:56px 0}
+.slide img{width:100%;height:100%;object-fit:contain;display:block}
+.slide.flat{padding:0}
+.count{position:absolute;left:var(--pad);bottom:20px;font-size:13px;font-weight:500}
+.step{position:absolute;bottom:12px;right:var(--pad);display:flex;gap:20px;font-size:14px;font-weight:500}
+.step button:hover{text-decoration:underline;text-underline-offset:4px}
+.info{padding:84px 40px 40px;overflow-y:auto}
+.close{position:absolute;top:14px;right:var(--pad);z-index:5;font-size:14px;font-weight:500;padding:6px 0}
+.close:hover{text-decoration:underline;text-underline-offset:4px}
+.info h3{font-size:clamp(38px,5vw,76px);font-weight:800;letter-spacing:-.045em;line-height:1;margin-bottom:28px}
+.info p{font-size:16px;line-height:1.6;max-width:46ch}
+.facts{margin-top:40px;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.facts span{color:var(--sub)}
 
-/* ════════════════════════ FULL WIDTH SWIPE ════════════════════════ */
-.work-row-container {
-  position: relative; width: 100vw; left: 50%; right: 50%; 
-  margin-left: -50vw; margin-right: -50vw;
-}
-.work-row-container::before, .work-row-container::after {
-  content: ''; position: absolute; top: 0; bottom: 0;
-  width: calc((100vw - 640px) / 2); 
-  min-width: 40px;
-  z-index: 10; pointer-events: none;
-}
-.work-row-container::before { 
-  left: 0; 
-  background: linear-gradient(to right, var(--bg-app) 20%, rgba(242,242,247,0) 100%); 
-}
-.work-row-container::after { 
-  right: 0; 
-  background: linear-gradient(to left, var(--bg-app) 20%, rgba(242,242,247,0) 100%); 
-}
+/* 视频作品：上视频、下简介 */
+.slide iframe,.slide video{width:100%;height:100%;border:0;display:block;background:#000}
+.ov.vid{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+.ov.vid .stage{height:min(66vh,56.25vw);background:#000;border-right:0;border-bottom:1px solid var(--line)}
+.ov.vid .close{color:#fff;background:rgba(0,0,0,.55);padding:6px 14px;top:12px}
+.ov.vid .info{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;align-content:start;padding:36px var(--pad) 48px}
+.ov.vid .info h3{grid-row:1/3;margin-bottom:0}
+.ov.vid .facts{margin-top:28px}
+/* OUTRO */
+.outro{border-top:1px solid var(--line);padding:120px var(--pad) 100px}
+.outro h2{font-size:clamp(44px,9vw,140px);font-weight:800;letter-spacing:-.055em;line-height:.92;max-width:10ch}
+.outro p{font-size:17px;margin:32px 0 28px;max-width:none;line-height:1.5}
+.cta{display:inline-block;background:var(--ink);color:#fff;padding:14px 30px;font-size:15px;font-weight:500}
+.cta:hover{background:#333}
+footer{display:flex;justify-content:space-between;padding:20px var(--pad);border-top:1px solid var(--line);font-size:13px}
+footer a:hover{text-decoration:underline}
 
-.work-row {
-  display: flex; gap: 40px; overflow-x: auto; padding: 20px 0 80px;
-  scroll-snap-type: x mandatory; scrollbar-width: none;
-  padding-left: calc(50vw - 320px); 
-  padding-right: calc(50vw - 320px);
+@media(max-width:900px){
+  .grid.idx{grid-template-columns:1fr 1fr}
+  .ov{grid-template-columns:1fr;grid-template-rows:56vh 1fr}
+  .stage{border-right:0;border-bottom:1px solid var(--line)}
+  .slide{padding:24px 0 48px}
+  .info{padding:28px var(--pad) 48px}
+  .close{color:var(--ink);background:var(--bg);padding:6px 10px;top:10px}
+  .ov.vid .info{grid-template-columns:1fr}
+  .ov.vid .info h3{grid-row:auto;margin-bottom:20px}
 }
-.work-row::-webkit-scrollbar { display: none; }
-
-.work-card {
-  flex: 0 0 auto; width: clamp(320px, 70vw, 640px);
-  scroll-snap-align: center; background: var(--bg-card);
-  border-radius: 32px; overflow: hidden; cursor: pointer;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.03); 
-  transition: transform .5s cubic-bezier(.2, 1, .2, 1), box-shadow .5s var(--ease);
-}
-.work-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,0.07); }
-
-.work-thumb { 
-  aspect-ratio: 4/3; background: #dfe1e5; 
-  display: flex; align-items: center; justify-content: center;
-}
-.work-thumb svg { width: 48px; height: 48px; opacity: 0.1; }
-
-.work-meta { padding: 32px; }
-.work-type { font-size: 11px; font-weight: 500; color: var(--dim); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
-.work-title { font-size: 24px; font-weight: 400; letter-spacing: -0.01em; }
-
-/* ════════════════════════ DETAIL OVERLAY ════════════════════════ */
-.detail-overlay {
-  position: fixed; inset: 0; z-index: 300;
-  display: flex; align-items: center; justify-content: center;
-  background: rgba(0,0,0,0.55);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s var(--ease);
-}
-.detail-overlay.open {
-  opacity: 1;
-  pointer-events: all;
-}
-
-.detail-scrim {
-  position: absolute; inset: 0;
-  background: transparent;
-}
-
-.detail-panel {
-  position: relative; width: auto; height: auto; max-width: 900px; max-height: 90vh;
-  background: #fff; border-radius: 40px; overflow-y: auto;
-  transform: scale(0.96);
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
-  box-shadow: 0 32px 80px rgba(0,0,0,0.32);
-}
-.detail-overlay.open .detail-panel { 
-  transform: scale(1); 
-}
-
-.panel-close {
-  position: absolute; top: 24px; right: 24px; width: 44px; height: 44px; border-radius: 50%;
-  background: rgba(0,0,0,0.04); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 200;
-}
-
-/* 新增：弹窗图片轮播样式 */
-.panel-hero-wrapper {
-  position: relative; width: 100%; aspect-ratio: 1/1; background: var(--bg-app); overflow: hidden;
-}
-.panel-hero-slider {
-  display: flex; width: 100%; height: 100%; overflow-x: auto; 
-  scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none;
-}
-.panel-hero-slider::-webkit-scrollbar { display: none; }
-.slider-slide {
-  flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: center;
-}
-.slider-slide img { width: 100%; height: 100%; object-fit: contain; }
-
-.slider-dots {
-  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
-  display: flex; gap: 8px; z-index: 15; pointer-events: none;
-}
-.slider-dot {
-  width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.4); transition: all 0.3s var(--ease);
-}
-.slider-dot.active {
-  background: #ffffff; transform: scale(1.2);
-}
-
-.panel-content { padding: 60px; }
-
-/* ════════════════════════ OUTRO ════════════════════════ */
-.outro {
-  padding: 160px 32px; text-align: center; max-width: 800px; margin: 0 auto;
-}
-.outro h2 { font-size: clamp(32px, 5vw, 52px); font-weight: 300; letter-spacing: -.03em; margin-bottom: 24px; }
-.outro p { font-size: 17px; color: var(--sub); font-weight: 300; max-width: 440px; margin: 0 auto 40px; line-height: 1.6; }
-.outro-cta {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 14px 32px; background: var(--ink); color: white;
-  border-radius: 100px; font-size: 15px; text-decoration: none; transition: opacity .2s;
-}
-.outro-cta:hover { opacity: 0.85; }
-
-footer { padding: 60px 32px; text-align: center; font-size: 12px; color: var(--dim); border-top: 1px solid var(--line); }
-
-@media (max-width: 768px) {
-  .work-row { padding-left: 20px; padding-right: 20px; gap: 20px; }
-  .work-card { width: 85vw; }
-  .work-row-container::before, .work-row-container::after { width: 40px; }
-  .panel-content { padding: 40px 24px; }
-}
+@media(max-width:520px){:root{--pad:18px}.nav-links a:not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -237,241 +135,282 @@ footer { padding: 60px 32px; text-align: center; font-size: 12px; color: var(--d
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-L2LESWJ5CY');
 </script>
-<nav class="nav">
-  <div class="brand">STEO</div>
-  <li><a href="index.html#portfolio">Back to STEO Studio</a></li>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top" onclick="goTop();return false">STEO</a>
+  <div class="nav-links">
+    <a href="#index" onclick="goSeason(0);return false">All Works</a>
+    <a href="index.html#portfolio">Back to STEO Studio</a>
+  </div>
 </nav>
 
-<header class="hero">
-  <p class="hero-eyebrow">Selected Works · 2025 - 2026</p>
-  <h1>A quiet archive of things made.</h1>
-  <p>Photographs, films, and printed matter — organised by year. Each piece is a fragment of a larger observation.</p>
-  <P>      .</P>
-  <P>After clicking the card, please wait for the media content to load.</P>
-</header>
+<main class="stack" id="top"></main>
+<div class="after" id="after">
+<div class="strip" id="index"><div class="strip-in" id="tabs"></div></div>
+<div id="seasons"></div>
 
-<div class="year-strip-wrap">
-  <div class="year-strip-container">
-    <div class="year-strip">
-      <button class="year-pill active" onclick="scrollToYear('2026',this)">2026</button>
-      <button class="year-pill" onclick="scrollToYear('2025',this)">2025</button>
-      <button class="year-pill" onclick="scrollToYear('Histoary',this)">Histoary</button>
-    </div>
-  </div>
-</div>
-
-<section class="year-section" id="sec-2026">
-  <div class="year-header">
-    <div class="year-num">2026</div>
-  </div>
-  <div class="work-row-container">
-    <div class="work-row">
-      <article class="work-card" data-images="https://steostudio.notion.site/image/attachment%3Ae3a25d2a-3aaf-4b12-a6d9-bf5e018f2f35%3Adclassic_2026-04-27_17045139E44FCEF4D3.jpeg?table=block&id=364580cf-fdb9-809e-a36d-d780cc616ada&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl, https://steostudio.notion.site/image/attachment%3A08b5f711-98d5-4a10-b921-3c900fed5db2%3Adclassic_2026-04-27_1707504BF8F08D8C3D.jpeg?table=block&id=364580cf-fdb9-804a-963d-ca1632698e72&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl, https://steostudio.notion.site/image/attachment%3Aa1af4a9c-203f-4c19-9433-de515b68202b%3Adclassic_2026-04-27_1708156F3D7F33628F.jpeg?table=block&id=364580cf-fdb9-8052-8eb8-d8fdcbba598d&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl, https://steostudio.notion.site/image/attachment%3Aad47289c-65c6-42d6-ad1e-27c4c655d598%3Adclassic_2026-04-27_17140609878DA1EE25.jpeg?table=block&id=364580cf-fdb9-8010-895d-e925054ec495&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl, https://steostudio.notion.site/image/attachment%3A8709f291-e38a-4c2a-b0fe-45dca7e60015%3Adclassic_2026-04-27_171258924BC6A3279F.jpeg?table=block&id=364580cf-fdb9-80cd-a3ad-f5e0d1ac5375&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl, https://steostudio.notion.site/image/attachment%3A8a162c27-7695-425e-98e4-798b99082b06%3Adclassic_2026-04-27_1717259EBE4857DB1F.jpeg?table=block&id=364580cf-fdb9-80ab-921a-f71bdaaf6318&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl, https://steostudio.notion.site/image/attachment%3Ac08cfcc2-3eaf-4ef1-8c88-c0f419e53e32%3Adclassic_2026-04-27_1744100BA076CA0D19.jpeg?table=block&id=364580cf-fdb9-8013-85df-eb247278c91c&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl, https://steostudio.notion.site/image/attachment%3A5b2f42e8-6487-4b00-b620-ef8572200ac1%3Adclassic_2026-04-27_1747115648047A0E6B.jpeg?table=block&id=364580cf-fdb9-80e4-9573-c36c9cbfa51c&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl,https://steostudio.notion.site/image/attachment%3A259f6dca-7b94-4f41-800a-2e8695398703%3Adclassic_2026-04-27_1747478F246806A9F7.jpeg?table=block&id=364580cf-fdb9-8079-a48c-cfdfc6f56154&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl" onclick="openWork(this)">
-        <div class="work-thumb" style="background:#e0e5e2; overflow: hidden;">
-          <img src="IMG_9713.JPG" alt="作品封面" style="width: 100%; height: 100%; object-fit: cover;">
-        </div> 
-        <div class="work-meta">
-          <div class="work-type">Photo   2026.5</div>
-          <div class="work-title">She would again feel the sun</div>
-        </div>
-      </article>
-      
-      <article class="work-card" data-color="#e6e3e0" onclick="openWork(this)">
-        <div class="work-thumb" style="background:#e6e3e0"></div>
-        <div class="work-meta">
-          <div class="work-type"> </div>
-          <div class="work-title"> </div>
-        </div>
-      </article>
-
-      <article class="work-card" data-color="#e0e5e2" onclick="openWork(this)">
-        <div class="work-thumb" style="background:#e0e5e2"></div>
-        <div class="work-meta">
-          <div class="work-type"> </div>
-          <div class="work-title"> </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="year-section" id="sec-2025">
-  <div class="year-header">
-    <div class="year-num">2025</div>
-  </div>
-  <div class="work-row-container">
-    <div class="work-row">
-      <article class="work-card" data-color="#e8e4e0" onclick="openWork(this)">
-        <div class="work-thumb" style="background:#e8e4e0"></div>
-        <div class="work-meta">
-          <div class="work-type"> </div>
-          <div class="work-title"> </div>
-        </div>
-      </article>
-      <article class="work-card" data-color="#e0e4e8" onclick="openWork(this)">
-        <div class="work-thumb" style="background:#e0e4e8"></div>
-        <div class="work-meta">
-          <div class="work-type"> </div>
-          <div class="work-title"> </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="year-section" id="sec-Histoary">
-  <div class="year-header"><div class="year-num">Histoary</div></div>
-  <div class="work-row-container">
-    <div class="work-row">
-      <article class="work-card" data-color="#e2e0e8" onclick="openWork(this)">
-        <div class="work-thumb" style="background:#e2e0e8"></div>
-        <div class="work-meta">
-          <div class="work-type"> </div>
-          <div class="work-title"> </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<div class="detail-overlay" id="overlay">
-  <div class="detail-scrim" onclick="closeWork()"></div>
-  <div class="detail-panel">
-    <button class="panel-close" onclick="closeWork()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-    
-    <div class="panel-hero-wrapper">
-      <div class="panel-hero-slider" id="modal-slider">
-        </div>
-      <div class="slider-dots" id="modal-dots">
-        </div>
-    </div>
-        
-    <div class="panel-content">
-      <h2 id="modal-title" style="font-size: 36px; font-weight: 300; margin-bottom: 16px;">Title</h2>
-      <p style="color:var(--sub); font-size: 18px; line-height: 1.6; font-weight: 300;">
-        Borrowing a line from Raye’s song, “She would again feel the sun.” These photographs were taken on an unusually radiant day at school, serving as a visual expression of hope: that one day, I will step into the light again.
-      </p>
-      
-      <div style="margin-top:48px; padding-top:40px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
-        <div><div style="font-size:11px; font-weight:500; color:var(--dim); text-transform:uppercase;">Date</div><div style="margin-top:6px;">2026.5</div></div>
-        <div><div style="font-size:11px; font-weight:500; color:var(--dim); text-transform:uppercase;">Device</div><div style="margin-top:6px;">iPhone 15 Pro Max</div></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ════════ OUTRO ════════ -->
 <section class="outro" id="contact">
   <h2>Thanks for looking.</h2>
   <p>If something interests you, you can contact me anytime!</p>
-  <a href="index.html#contact" class="outro-cta">Check the way</a>
-
-  <li><a href="index.html#portfolio">Back to STEO Studio</a></li>
+  <a class="cta" href="index.html#contact">Check the way</a>
 </section>
 
 <footer>
-  <span>© 2025 STEO   </span>
-  <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Back To Top</a>
-
+  <span>© 2025 STEO</span>
+  <a href="#top" onclick="goTop();return false">Back to top</a>
 </footer>
+</div>
 
-<!-- ════════ DETAIL OVERLAY ════════ -->
-<div class="detail-overlay" id="detailOverlay">
-  <div class="detail-scrim" onclick="closeWork()"></div>
-  <div class="detail-panel" id="detailPanel">
-    <!-- injected by JS -->
+<div class="ov" id="ov" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <button class="close" onclick="closeWork()">Close</button>
+  <div class="stage">
+    <div class="slider" id="slider"></div>
+    <div class="count" id="count"></div>
+    <div class="step" id="step"><button onclick="go(-1)">Prev</button><button onclick="go(1)">Next</button></div>
+  </div>
+  <div class="info">
+    <h3 id="mTitle"></h3>
+    <p id="mDesc"></p>
+    <div class="facts" id="facts"></div>
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
-function scrollToYear(year, btn) {
-  const sec = document.getElementById('sec-' + year);
-  if (!sec) return;
-  const navH = 52 + 48; 
-  const top = sec.getBoundingClientRect().top + window.scrollY - navH - 10;
-  window.scrollTo({ top, behavior: 'smooth' });
-  document.querySelectorAll('.year-pill').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
-}
+/* ═════════════ 新增作品：只改这一处 ═════════════
+   1) 在下面 WORKS 数组里复制一份模板（去掉每行开头的 //），填好内容。
+   2) season 必须是 SEASONS 里已有的名字；想要新季度，先在 SEASONS 里加一个。
+   3) 数组里的顺序 = 页面上的显示顺序。
 
-function openWork(element) {
-  const titleText = element.querySelector('.work-title').innerText;
-  const modalTitle = document.getElementById('modal-title');
-  const slider = document.getElementById('modal-slider');
-  const dotsContainer = document.getElementById('modal-dots');
+   字段说明
+     title     作品名
+     type      类型，如 'Photo' / 'Film'
+     date      日期，如 '2026.5'
+     season    归入哪个季度，如 '2026 Spring'
+     featured  true = 同时放进开头的叠卡（建议 3–5 个）；不需要就删掉这行
+     device    拍摄设备（可选）
+     desc      简介
+     cover     封面图（图片作品可省略，默认用 images 第一张；视频作品建议填）
+     images    图片作品：图片链接数组 → 弹窗为「左图右文」
+     video     视频作品：视频链接 → 弹窗为「上视频、下简介」
+               支持 YouTube / Vimeo / B站 链接，或 mp4 文件（如 'videos/film.mp4'）
+   没有 images 也没有 video 的条目会显示为 Coming soon（不可点击）。 */
+const SEASONS = ['2026 Spring', '2025 Autumn', '2025 Spring', 'Archive'];
+const WORKS = [
+  {
+    title: 'She would again feel the sun', type: 'Photo', date: '2026.5',
+    season: '2026 Spring', featured: true, device: 'iPhone 15 Pro Max',
+    cover: 'IMG_9713.JPG',
+    desc: 'Borrowing a line from Raye’s song, “She would again feel the sun.” These photographs were taken on an unusually radiant day at school, serving as a visual expression of hope: that one day, I will step into the light again.',
+    images: [
+      "https://steostudio.notion.site/image/attachment%3Ae3a25d2a-3aaf-4b12-a6d9-bf5e018f2f35%3Adclassic_2026-04-27_17045139E44FCEF4D3.jpeg?table=block&id=364580cf-fdb9-809e-a36d-d780cc616ada&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl",
+      "https://steostudio.notion.site/image/attachment%3A08b5f711-98d5-4a10-b921-3c900fed5db2%3Adclassic_2026-04-27_1707504BF8F08D8C3D.jpeg?table=block&id=364580cf-fdb9-804a-963d-ca1632698e72&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl",
+      "https://steostudio.notion.site/image/attachment%3Aa1af4a9c-203f-4c19-9433-de515b68202b%3Adclassic_2026-04-27_1708156F3D7F33628F.jpeg?table=block&id=364580cf-fdb9-8052-8eb8-d8fdcbba598d&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl",
+      "https://steostudio.notion.site/image/attachment%3Aad47289c-65c6-42d6-ad1e-27c4c655d598%3Adclassic_2026-04-27_17140609878DA1EE25.jpeg?table=block&id=364580cf-fdb9-8010-895d-e925054ec495&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl",
+      "https://steostudio.notion.site/image/attachment%3A8709f291-e38a-4c2a-b0fe-45dca7e60015%3Adclassic_2026-04-27_171258924BC6A3279F.jpeg?table=block&id=364580cf-fdb9-80cd-a3ad-f5e0d1ac5375&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl",
+      "https://steostudio.notion.site/image/attachment%3A8a162c27-7695-425e-98e4-798b99082b06%3Adclassic_2026-04-27_1717259EBE4857DB1F.jpeg?table=block&id=364580cf-fdb9-80ab-921a-f71bdaaf6318&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl",
+      "https://steostudio.notion.site/image/attachment%3Ac08cfcc2-3eaf-4ef1-8c88-c0f419e53e32%3Adclassic_2026-04-27_1744100BA076CA0D19.jpeg?table=block&id=364580cf-fdb9-8013-85df-eb247278c91c&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl",
+      "https://steostudio.notion.site/image/attachment%3A5b2f42e8-6487-4b00-b620-ef8572200ac1%3Adclassic_2026-04-27_1747115648047A0E6B.jpeg?table=block&id=364580cf-fdb9-80e4-9573-c36c9cbfa51c&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl",
+      "https://steostudio.notion.site/image/attachment%3A259f6dca-7b94-4f41-800a-2e8695398703%3Adclassic_2026-04-27_1747478F246806A9F7.jpeg?table=block&id=364580cf-fdb9-8079-a48c-cfdfc6f56154&spaceId=f3f580cf-fdb9-8183-bba4-00036a607e71&width=1420&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl"
+]
+  },
+  { featured: true }, { featured: true },
 
-  // 同步标题并清空上一次的状态
-  modalTitle.innerText = titleText;
-  slider.innerHTML = '';
-  dotsContainer.innerHTML = '';
-  slider.scrollLeft = 0;
+  // ── 模板 A：图片作品（左图右文）──
+  // {
+  //   title: '作品名', type: 'Photo', date: '2026.6',
+  //   season: '2026 Spring', featured: false, device: 'iPhone 15 Pro Max',
+  //   desc: '作品简介……',
+  //   images: ['图片1链接', '图片2链接', '图片3链接']
+  // },
 
-  // 读取卡片配置的数据
-  const imagesData = element.getAttribute('data-images');
-  const fallbackColor = element.getAttribute('data-color');
+  // ── 模板 B：视频作品（上视频下简介）──
+  // {
+  //   title: '作品名', type: 'Film', date: '2026.6',
+  //   season: '2026 Spring', featured: false,
+  //   desc: '作品简介……',
+  //   cover: '封面图链接或 cover.jpg',
+  //   video: 'https://www.youtube.com/watch?v=xxxxxxxxxxx'   // 或 'videos/film.mp4'
+  // },
 
-  if (imagesData) {
-    const imgList = imagesData.split(',');
+  { season: '2025 Autumn' },
+  { season: '2025 Spring' },
+  { season: 'Archive' }
+];
 
-    // 动态生成滑块和圆点
-    imgList.forEach((src, index) => {
-      const slide = document.createElement('div');
-      slide.className = 'slider-slide';
-      slide.innerHTML = `<img src="${src.trim()}" alt="作品图片">`;
-      slider.appendChild(slide);
-
-      const dot = document.createElement('div');
-      dot.className = 'slider-dot' + (index === 0 ? ' active' : '');
-      dotsContainer.appendChild(dot);
-    });
-
-    // 多图时绑定滑动监听
-    if (imgList.length > 1) {
-      slider.onscroll = function() {
-        const width = slider.clientWidth;
-        const activeIndex = Math.round(slider.scrollLeft / width);
-        const dots = dotsContainer.querySelectorAll('.slider-dot');
-        dots.forEach((dot, idx) => {
-          dot.classList.toggle('active', idx === activeIndex);
-        });
-      };
+const $ = id => document.getElementById(id);
+function card(w, i){
+  const soon = !(w.images || w.video);
+  const el = document.createElement(soon ? 'div' : 'button');
+  el.className = 'card' + (soon ? ' soon' : '');
+  const src = w.cover || (w.images && w.images[0]);
+  el.innerHTML = `<div class="poster">${soon ? 'Coming soon' : src ? '' : 'Film'}</div>
+    <div class="meta"><b>${soon ? 'Untitled' : w.title}</b><small>${soon ? '' : w.date}</small></div>`;
+  if(!soon){
+    if(src){
+      const img = new Image();
+      img.alt = w.title; img.loading = 'lazy';
+      img.onerror = () => { if(w.images && img.src !== w.images[0]) img.src = w.images[0]; };
+      img.src = src;
+      el.firstChild.appendChild(img);
     }
-  } else {
-    // 兜底：无图片则展示对应的纯色底色
-    const slide = document.createElement('div');
-    slide.className = 'slider-slide';
-    slide.style.background = fallbackColor || 'var(--bg2)';
-    slider.appendChild(slide);
+    el.onclick = () => openWork(w);
   }
-
-  // 展开弹窗并锁定背景滚动
-  document.getElementById('overlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
+  return el;
 }
 
-function closeWork() {
-  document.getElementById('overlay').classList.remove('open');
-  document.body.style.overflow = '';
+/* 渲染 Featured + 各季度 */
+/* 开场叠卡：intro + Featured 作品，一张盖一张 */
+const FEAT = WORKS.filter(w => w.featured), TONES = ['#222', '#55554f'];
+const stackCards = [];
+[{intro: true}, ...FEAT].forEach((w, i) => {
+  const soon = !w.intro && !(w.images || w.video);
+  const title = w.intro ? 'A quiet archive of things made.' : soon ? 'Untitled' : w.title;
+  const size = w.intro ? 12.5 : title.length > 20 ? 9.5 : 15;
+  const c = document.createElement('div');
+  c.className = 'sc' + (w.intro ? ' intro' : '');
+  if(i === 1) c.id = 'feat';
+  c.innerHTML = `<div class="in"${soon ? ` style="background:${TONES[(i - 1) % 2]}"` : ''}><div class="shade"></div>
+    <div class="tag"><span>${w.intro ? 'Selected Works' : soon ? '' : w.type}</span><span>${w.intro ? '2025 – 2026' : i + ' / ' + FEAT.length}</span></div>
+    <div class="copy"><h2 style="font-size:${size}vw">${title}</h2>${w.intro
+      ? `<div class="sub"><p>Photographs, films, and printed matter. Each piece is a fragment of a larger observation.</p><p class="note">After clicking a card, please wait for the media content to load.</p></div>`
+      : `<div class="row"><p>${soon ? 'Coming soon.' : w.desc}</p>${soon ? '' : `<button class="open">${w.video ? 'Watch the film' : 'View the work'}</button>`}</div>`}</div><div class="dim"></div></div>`;
+  const inn = c.firstElementChild;
+  if(!soon && !w.intro){
+    const s0 = w.cover || (w.images && w.images[0]);
+    if(s0){
+      const im = new Image(); im.className = 'bg'; im.alt = w.title; im.src = s0;
+      im.onerror = () => { if(w.images && im.src !== w.images[0]) im.src = w.images[0]; };
+      inn.prepend(im);
+    } else inn.style.background = '#222';
+    c.querySelector('.open').onclick = () => openWork(w);
+  }
+  const sp = document.createElement('div'); sp.className = 'sp' + (w.intro ? ' short' : i === FEAT.length ? ' last' : '');
+  $('top').append(c, sp);
+  stackCards.push({c, inn, sp, w, p: 0, q: 0, tp: 0, tq: 0, shade: inn.querySelector(".shade"), copy: inn.querySelector(".copy"), bg: inn.querySelector(".bg"), dim: inn.querySelector(".dim")});
+});
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl = x => Math.max(0, Math.min(1, x));
+let ticking = false, raf = 0, lenis = null;
+/* 惯性滚动（CDN 加载失败时自动回退为原生滚动） */
+if(window.Lenis && !reduce){
+  lenis = new Lenis({lerp: .17, wheelMultiplier: .9});
+  const loop = ts => { lenis.raf(ts); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
 }
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const year = entry.target.id.replace('sec-', '');
-      document.querySelectorAll('.year-pill').forEach(p => {
-        p.classList.toggle('active', p.textContent === year);
-      });
-    }
+function update(){
+  ticking = false;
+  const vh = innerHeight;
+  const tops = stackCards.map(s => s.sp.getBoundingClientRect().top);      // 先统一读取
+  stackCards.forEach((s, i) => {
+    s.tq = reduce ? 0 : cl((vh * .2 - tops[i]) / (vh * 1.2));         // 被下一张盖住：后退、变暗
+    s.tp = s.w.intro ? 1 : reduce ? 1 : cl((vh * .7 - tops[i]) / (vh * .45)); // 先看图，再出简介
   });
-}, { threshold: 0.2, rootMargin: "-20% 0px -60% 0px" });
+  const line = 56 + $('index').offsetHeight + 40;
+  let cur = -1; secs.forEach((s, i) => { if(s.getBoundingClientRect().top <= line) cur = i; });
+  tabs.forEach((tb, k) => tb.classList.toggle('on', k === cur));
+  const solid = $('after').getBoundingClientRect().top <= 56;
+  const light = !solid && stackCards[1] && stackCards[1].c.getBoundingClientRect().top <= 28;
+  $('nav').classList.toggle('solid', solid);
+  $('nav').classList.toggle('light', light);
+  if(!raf) raf = requestAnimationFrame(ease);
+}
+/* 数值向目标缓动，让简介浮现 / 卡片后退更顺滑 */
+function ease(){
+  raf = 0; let moving = false;
+  const k = reduce ? 1 : .26;
+  stackCards.forEach(s => {
+    s.p += (s.tp - s.p) * k; s.q += (s.tq - s.q) * k;
+    if(Math.abs(s.tp - s.p) > .001 || Math.abs(s.tq - s.q) > .001) moving = true; else { s.p = s.tp; s.q = s.tq; }
+    s.inn.style.transform = `scale(${1 - s.q * .08})`;
+    s.dim.style.opacity = s.q * .5;
+    if(s.w.intro) return;
+    s.shade.style.opacity = s.p;
+    s.copy.style.opacity = s.p;
+    s.copy.style.transform = `translate3d(0,${(1 - s.p) * 80}px,0)`;
+    if(s.bg) s.bg.style.transform = `scale(${1.1 - s.p * .1})`;
+  });
+  if(moving) raf = requestAnimationFrame(ease);
+}
+addEventListener('scroll', () => { if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive: true});
+addEventListener('resize', update);
+SEASONS.forEach((s, k) => {
+  const list = WORKS.filter(w => w.season === s);
+  const sec = document.createElement('section');
+  sec.className = 'season'; sec.id = 'sec-' + s.replace(/\s/g, '-');
+  sec.innerHTML = `<div class="sec-head"><h2>${s}</h2><span>${list.filter(w => w.images).length} works</span></div><div class="grid idx"></div>`;
+  list.forEach(w => sec.querySelector('.grid').appendChild(card(w)));
+  $('seasons').appendChild(sec);
+  const t = document.createElement('button');
+  t.className = 'tab'; t.textContent = s;
+  t.onclick = () => { goSeason(k); t.blur(); };
+  $('tabs').appendChild(t);
+});
 
-document.querySelectorAll('.year-section').forEach(s => observer.observe(s));
+/* 滚动时高亮当前季度 */
+const tabs = [...document.querySelectorAll('.tab')];
+const secs = [...document.querySelectorAll('.season')];
+/* 滚到某个季度：标题刚好落在导航 + 季度栏下方 */
+function goSeason(i){
+  const top = secs[i].getBoundingClientRect().top + scrollY - 56 - $('index').offsetHeight;
+  lenis ? lenis.scrollTo(top, {duration: .9}) : window.scrollTo({top, behavior: 'smooth'});
+}
+function goTop(){ lenis ? lenis.scrollTo(0, {duration: 1}) : window.scrollTo({top: 0, behavior: 'smooth'}); }
+update();
+
+/* 详情弹窗 */
+let n = 0;
+function embedUrl(u){
+  let m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+  if(m) return 'https://www.youtube.com/embed/' + m[1] + '?rel=0';
+  m = u.match(/vimeo\.com\/(\d+)/); if(m) return 'https://player.vimeo.com/video/' + m[1];
+  m = u.match(/bilibili\.com\/video\/(BV\w+)/); if(m) return 'https://player.bilibili.com/player.html?bvid=' + m[1] + '&autoplay=0';
+  return null;
+}
+function openWork(w){
+  $('mTitle').textContent = w.title;
+  $('mDesc').textContent = w.desc || '';
+  $('facts').innerHTML = [['Type', w.type], ['Date', w.date], ['Device', w.device], ['Frames', w.images && w.images.length]]
+    .filter(f => f[1]).map(f => `<div><span>${f[0]}</span><b style="font-weight:500">${f[1]}</b></div>`).join('');
+  const sl = $('slider'); sl.innerHTML = ''; sl.scrollLeft = 0;
+  $('ov').classList.toggle('vid', !!w.video);
+  if(w.video){                                   // 视频：上视频、下简介
+    n = 0;
+    const emb = embedUrl(w.video), box = document.createElement('div');
+    box.className = 'slide flat';
+    box.innerHTML = emb ? `<iframe src="${emb}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
+                        : '<video controls playsinline preload="metadata"></video>';
+    const v = box.querySelector('video');
+    if(v){ v.src = w.video; if(w.cover) v.poster = w.cover; }
+    sl.appendChild(box);
+    $('step').style.display = 'none'; $('count').textContent = '';
+  } else {                                       // 图片：左图右文
+    n = w.images.length;
+    w.images.forEach(src => {
+      const d = document.createElement('div'); d.className = 'slide';
+      const im = new Image(); im.src = src.trim(); im.alt = w.title; im.decoding = 'async';
+      d.appendChild(im); sl.appendChild(d);
+    });
+    $('step').style.display = n > 1 ? '' : 'none';
+    tick();
+  }
+  $('ov').classList.add('open');
+  document.body.style.overflow = 'hidden'; lenis && lenis.stop();
+}
+function closeWork(){ $('ov').classList.remove('open'); document.body.style.overflow = ''; lenis && lenis.start();
+  setTimeout(() => { if(!$('ov').classList.contains('open') && $('ov').classList.contains('vid')) $('slider').innerHTML = ''; }, 350); }  // 关闭后停止视频播放
+function idx(){ const s = $('slider'); return Math.round(s.scrollLeft / s.clientWidth); }
+function tick(){ $('count').textContent = (idx() + 1) + ' / ' + n; }
+function go(d){ const s = $('slider'); s.scrollTo({left: Math.max(0, Math.min(n - 1, idx() + d)) * s.clientWidth, behavior: 'smooth'}); }
+$('slider').addEventListener('scroll', tick);
+document.addEventListener('keydown', e => {
+  if(!$('ov').classList.contains('open')) return;
+  if(e.key === 'Escape') closeWork();
+  if(e.key === 'ArrowRight') go(1);
+  if(e.key === 'ArrowLeft') go(-1);
+});
 </script>
-
 </body>
 </html>

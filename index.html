@@ -120,6 +120,15 @@ nav{display:flex;justify-content:space-between}
 #menu .mg p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 32px}
 #menu .mg p a{display:block;text-align:left;max-width:100%}
 #intro span{display:inline-block;white-space:nowrap}
+
+/* 作品区：不自动滚动，原生左右滑动 */
+.track-wrap{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.track,.row-2 .track{animation:none;padding:0 var(--pad)}
+.arrows{display:flex;justify-content:flex-end;gap:8px;padding:0 var(--pad) 20px}
+.arrows button{width:44px;height:44px;border:1px solid #000;background:#fff;color:#000;font-size:20px;cursor:pointer}
+.arrows button:hover{background:#000;color:#fff}
+.track-wrap{scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad)}
+.p-card{scroll-snap-align:start}
 </style>
 </head>
 <body>
@@ -141,28 +150,28 @@ nav{display:flex;justify-content:space-between}
 <section class="split about" id="self-intro"><h2 id="intro"><span>Self<br>Introduction</span></h2><div><p>Know every thing about me.</p><a class="link" href="SelfIntroduction.html">Discover Steele</a></div></section>
 <section id="portfolio"><div class="head"><h2>Portfolio</h2><a class="link" href="portfolio.html">View Full Works</a></div>
 <div class="port-tracks">
-    <div class="track-wrap row-1">
+    <div data-lenis-prevent-horizontal class="track-wrap row-1">
       <div class="track">
-        <div class="p-card n1" onclick="openWork('work1', this)" data-title="Running Up That Hill" data-tag="Poster   2025.11" data-desc="A Poster for Running Up That Hill lyric." data-link="#"><div class="co"><img src="ghunbh.jpg" alt="Running Up That Hill"></div><div class="cl"><h4>Running Up That Hill</h4><span>Poster   2025.11</span></div></div>
-        <div class="p-card n2" onclick="openWork('work1', this)" data-title="Persuasion & Bias" data-tag="PPT   2026.1" data-desc="A PPT for Persuasion & Bias." data-link="#"><div class="co"><img src="zxcfguytfgh.jpg" alt="Persuasion & Bias"></div><div class="cl"><h4>Persuasion & Bias</h4><span>PPT   2026.1</span></div></div>
-        <div class="p-card n3" onclick="openWork('work1', this)" data-title="EVERYDAY USE Collage" data-tag="Poster   2026.4" data-desc="A homework collage to design a poster connected with Ms.Dee." data-link="#"><div class="co"><img src="IMG_9718.JPG" alt="EVERYDAY USE Collage"></div><div class="cl"><h4>EVERYDAY USE Collage</h4><span>Poster   2026.4</span></div></div>
-        <div class="p-card n4" onclick="openWork('work1', this)" data-title="THE MARK Book Cover" data-tag="Cover   2026.5" data-desc="Design for the novel 'THE MARK'." data-link="#"><div class="co"><img src="8978.jpg" alt="THE MARK Book Cover"></div><div class="cl"><h4>THE MARK Book Cover</h4><span>Cover   2026.5</span></div></div>
-        <div class="p-card n5" onclick="openWork('work1', this)" data-title="Outdoor Safety Essentials" data-tag="Poster   2026.4" data-desc="A poster for outdoor safety essentials." data-link="#"><div class="co"><img src="gyui87.jpg" alt="Outdoor Safety Essentials"></div><div class="cl"><h4>Outdoor Safety Essentials</h4><span>Poster   2026.4</span></div></div>
-        <div class="p-card n6" onclick="openWork('work1', this)" data-title="Disney VS. Netflix" data-tag="PPT   2025.12" data-desc="A presentation to show why Disney is better than Netflix." data-link="#"><div class="co"><img src="hgyutrfdghju.jpg" alt="Disney VS. Netflix"></div><div class="cl"><h4>Disney VS. Netflix</h4><span>PPT   2025.12</span></div></div>
-        <div class="p-card n7" onclick="openWork('work1', this)" data-title="Gintama Picture" data-tag="Poster   2026.4" data-desc="A poster to show Happy wedding." data-link="#"><div class="co"><img src="cvbnmnbvbn.jpg" alt="Gintama Picture"></div><div class="cl"><h4>Gintama Picture</h4><span>Poster   2026.4</span></div></div>
-        <div class="p-card n8" onclick="openWork('work1', this)" data-title="School Anniversary Logo" data-tag="Logo   2026.1" data-desc="A logo for the school anniversary event, even it not be chosen." data-link="#"><div class="co"><img src="yuiook.jpg" alt="School Anniversary Logo"></div><div class="cl"><h4>School Anniversary Logo</h4><span>Logo   2026.1</span></div></div>
+        <div class="p-card n1" onclick="openWork('work1', this)" data-title="Running Up That Hill" data-tag="Poster   2025.11" data-desc="A Poster for Running Up That Hill lyric." data-link="#"><div class="co"><img loading="lazy" decoding="async" src="ghunbh.jpg" alt="Running Up That Hill"></div><div class="cl"><h4>Running Up That Hill</h4><span>Poster   2025.11</span></div></div>
+        <div class="p-card n2" onclick="openWork('work1', this)" data-title="Persuasion & Bias" data-tag="PPT   2026.1" data-desc="A PPT for Persuasion & Bias." data-link="#"><div class="co"><img loading="lazy" decoding="async" src="zxcfguytfgh.jpg" alt="Persuasion & Bias"></div><div class="cl"><h4>Persuasion & Bias</h4><span>PPT   2026.1</span></div></div>
+        <div class="p-card n3" onclick="openWork('work1', this)" data-title="EVERYDAY USE Collage" data-tag="Poster   2026.4" data-desc="A homework collage to design a poster connected with Ms.Dee." data-link="#"><div class="co"><img loading="lazy" decoding="async" src="IMG_9718.JPG" alt="EVERYDAY USE Collage"></div><div class="cl"><h4>EVERYDAY USE Collage</h4><span>Poster   2026.4</span></div></div>
+        <div class="p-card n4" onclick="openWork('work1', this)" data-title="THE MARK Book Cover" data-tag="Cover   2026.5" data-desc="Design for the novel 'THE MARK'." data-link="#"><div class="co"><img loading="lazy" decoding="async" src="8978.jpg" alt="THE MARK Book Cover"></div><div class="cl"><h4>THE MARK Book Cover</h4><span>Cover   2026.5</span></div></div>
+        <div class="p-card n5" onclick="openWork('work1', this)" data-title="Outdoor Safety Essentials" data-tag="Poster   2026.4" data-desc="A poster for outdoor safety essentials." data-link="#"><div class="co"><img loading="lazy" decoding="async" src="gyui87.jpg" alt="Outdoor Safety Essentials"></div><div class="cl"><h4>Outdoor Safety Essentials</h4><span>Poster   2026.4</span></div></div>
+        <div class="p-card n6" onclick="openWork('work1', this)" data-title="Disney VS. Netflix" data-tag="PPT   2025.12" data-desc="A presentation to show why Disney is better than Netflix." data-link="#"><div class="co"><img loading="lazy" decoding="async" src="hgyutrfdghju.jpg" alt="Disney VS. Netflix"></div><div class="cl"><h4>Disney VS. Netflix</h4><span>PPT   2025.12</span></div></div>
+        <div class="p-card n7" onclick="openWork('work1', this)" data-title="Gintama Picture" data-tag="Poster   2026.4" data-desc="A poster to show Happy wedding." data-link="#"><div class="co"><img loading="lazy" decoding="async" src="cvbnmnbvbn.jpg" alt="Gintama Picture"></div><div class="cl"><h4>Gintama Picture</h4><span>Poster   2026.4</span></div></div>
+        <div class="p-card n8" onclick="openWork('work1', this)" data-title="School Anniversary Logo" data-tag="Logo   2026.1" data-desc="A logo for the school anniversary event, even it not be chosen." data-link="#"><div class="co"><img loading="lazy" decoding="async" src="yuiook.jpg" alt="School Anniversary Logo"></div><div class="cl"><h4>School Anniversary Logo</h4><span>Logo   2026.1</span></div></div>
       </div>
     </div>
-    <div class="track-wrap row-2">
+    <div data-lenis-prevent-horizontal class="track-wrap row-2">
       <div  class="track">
-        <div class="p-card n5" onclick="openWork('work1', this)" data-title="Damn Love" data-tag="Video   2026.3" data-desc="作品描述。" data-link="#"><div class="co"><img src="vgy89ij.jpg" alt="Damn Love"></div><div class="cl"><h4>Damn Love</h4><span>Video   2026.3</span></div></div>
-        <div class="p-card n7" onclick="openWork('work1', this)" data-title="Chapter ∞ Nothing" data-tag="Video   2026.2" data-desc="作品描述。" data-link="#"><div class="co"><img src="IMG_9715.JPG" alt="Chapter ∞ Nothing"></div><div class="cl"><h4>Chapter ∞ Nothing</h4><span>Video   2026.2</span></div></div>
-        <div class="p-card n2" onclick="openWork('work1', this)" data-title="She'll Feel The Sun" data-tag="Photo  2026.5" data-desc="作品描述。" data-link="#"><div class="co"><img src="IMG_9713.JPG" alt="She'll Feel The Sun"></div><div class="cl"><h4>She'll Feel The Sun</h4><span>Photo  2026.5</span></div></div>
-        <div class="p-card n8" onclick="openWork('work1', this)" data-title="Apple tv fund artists" data-tag="Video   2025.7" data-desc="作品描述。" data-link="#"><div class="co"><img src="bgy789o.jpg" alt="Apple tv fund artists"></div><div class="cl"><h4>Apple tv fund artists</h4><span>Video   2025.7</span></div></div>
-        <div class="p-card n3" onclick="openWork('work1', this)" data-title="To Louis, The Great" data-tag="Video   2025.12" data-desc="作品描述。" data-link="#"><div class="co"><img src="drtyuikl.jpg" alt="To Louis, The Great"></div><div class="cl"><h4>To Louis, The Great</h4><span>Video   2025.12</span></div></div>
-        <div class="p-card n6" onclick="openWork('work1', this)" data-title="Wanderings in Britain" data-tag="Series   2024.1" data-desc="作品描述。" data-link="#"><div class="co"><img src="4567890.jpg" alt="Wanderings in Britain"></div><div class="cl"><h4>Wanderings in Britain</h4><span>Series   2024.1</span></div></div>
-        <div class="p-card n1" onclick="openWork('work1', this)" data-title="Far away to UK" data-tag="Photo   2024.1" data-desc="作品描述。" data-link="#"><div class="co"><img src="vghujk.jpg" alt="Far away to UK"></div><div class="cl"><h4>Far away to UK</h4><span>Photo   2024.1</span></div></div>
-        <div class="p-card n4" onclick="openWork('work1', this)" data-title="Childhood Memories" data-tag="Series" data-desc="作品描述。" data-link="#"><div class="co"><img src="c8eec3bd935a23e38343d77bbb99e2.JPG" alt="Childhood Memories"></div><div class="cl"><h4>Childhood Memories</h4><span>Series</span></div></div>
+        <div class="p-card n5" onclick="openWork('work1', this)" data-title="Damn Love" data-tag="Video   2026.3" data-desc="作品描述。" data-link="#"><div class="co"><img loading="lazy" decoding="async" src="vgy89ij.jpg" alt="Damn Love"></div><div class="cl"><h4>Damn Love</h4><span>Video   2026.3</span></div></div>
+        <div class="p-card n7" onclick="openWork('work1', this)" data-title="Chapter ∞ Nothing" data-tag="Video   2026.2" data-desc="作品描述。" data-link="#"><div class="co"><img loading="lazy" decoding="async" src="IMG_9715.JPG" alt="Chapter ∞ Nothing"></div><div class="cl"><h4>Chapter ∞ Nothing</h4><span>Video   2026.2</span></div></div>
+        <div class="p-card n2" onclick="openWork('work1', this)" data-title="She'll Feel The Sun" data-tag="Photo  2026.5" data-desc="作品描述。" data-link="#"><div class="co"><img loading="lazy" decoding="async" src="IMG_9713.JPG" alt="She'll Feel The Sun"></div><div class="cl"><h4>She'll Feel The Sun</h4><span>Photo  2026.5</span></div></div>
+        <div class="p-card n8" onclick="openWork('work1', this)" data-title="Apple tv fund artists" data-tag="Video   2025.7" data-desc="作品描述。" data-link="#"><div class="co"><img loading="lazy" decoding="async" src="bgy789o.jpg" alt="Apple tv fund artists"></div><div class="cl"><h4>Apple tv fund artists</h4><span>Video   2025.7</span></div></div>
+        <div class="p-card n3" onclick="openWork('work1', this)" data-title="To Louis, The Great" data-tag="Video   2025.12" data-desc="作品描述。" data-link="#"><div class="co"><img loading="lazy" decoding="async" src="drtyuikl.jpg" alt="To Louis, The Great"></div><div class="cl"><h4>To Louis, The Great</h4><span>Video   2025.12</span></div></div>
+        <div class="p-card n6" onclick="openWork('work1', this)" data-title="Wanderings in Britain" data-tag="Series   2024.1" data-desc="作品描述。" data-link="#"><div class="co"><img loading="lazy" decoding="async" src="4567890.jpg" alt="Wanderings in Britain"></div><div class="cl"><h4>Wanderings in Britain</h4><span>Series   2024.1</span></div></div>
+        <div class="p-card n1" onclick="openWork('work1', this)" data-title="Far away to UK" data-tag="Photo   2024.1" data-desc="作品描述。" data-link="#"><div class="co"><img loading="lazy" decoding="async" src="vghujk.jpg" alt="Far away to UK"></div><div class="cl"><h4>Far away to UK</h4><span>Photo   2024.1</span></div></div>
+        <div class="p-card n4" onclick="openWork('work1', this)" data-title="Childhood Memories" data-tag="Series" data-desc="作品描述。" data-link="#"><div class="co"><img loading="lazy" decoding="async" src="c8eec3bd935a23e38343d77bbb99e2.JPG" alt="Childhood Memories"></div><div class="cl"><h4>Childhood Memories</h4><span>Series</span></div></div>
       </div>
     </div>
   </div>
@@ -208,7 +217,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 burger.onclick=()=>menu.classList.toggle('open');
 let last=0;
 addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('hide',y>last&&y>80);last=y},{passive:true});
-document.querySelectorAll('.track').forEach(t=>{const o=[...t.children];for(let i=0;i<2;i++)o.forEach(c=>t.appendChild(c.cloneNode(true)))});
 wx.onclick=()=>{const s=wx.querySelector('small'),id='Liu-zh999';
   const done=()=>{s.textContent='Copied: '+id;setTimeout(()=>s.textContent='Click to copy '+id,2500)};
   const old=()=>{const t=document.createElement('textarea');t.value=id;document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();ok?done():s.textContent='Copy manually: '+id};
@@ -255,6 +263,24 @@ function openWork(){location.href='portfolio.html'}
   fit();addEventListener('resize',fit);
   if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit)}
 })();
+</script>
+
+<script>
+// 每排作品下方的左右箭头
+document.querySelectorAll('.track-wrap').forEach(w=>{
+  const box=document.createElement('div');box.className='arrows';
+  [['←',-1,'Scroll left'],['→',1,'Scroll right']].forEach(([txt,d,label])=>{
+    const b=document.createElement('button');b.type='button';b.textContent=txt;b.setAttribute('aria-label',label);
+    b.onclick=()=>{
+      const pad=parseFloat(getComputedStyle(w.firstElementChild).paddingLeft);
+      // 每张卡片相对当前位置的偏移，取下一张 / 上一张
+      const offs=[...w.querySelectorAll('.p-card')].map(c=>c.getBoundingClientRect().left-w.getBoundingClientRect().left-pad);
+      const x=d>0?offs.find(o=>o>4):offs.filter(o=>o<-4).pop();
+      if(x!==undefined)w.scrollBy({left:x,behavior:'smooth'});
+    };box.appendChild(b);
+  });
+  w.after(box);
+});
 </script>
 </body>
 </html>

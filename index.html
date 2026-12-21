@@ -129,6 +129,23 @@ nav{display:flex;justify-content:space-between}
 .arrows button:hover{background:#000;color:#fff}
 .track-wrap{scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad)}
 .p-card{scroll-snap-align:start}
+
+.ft{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px}
+.ft h2{font-size:clamp(72px,10vw,170px)}
+.fp{display:flex;flex-direction:column;align-items:center;gap:14px}
+.fp img{display:block;max-width:100%;max-height:80vh}
+.fp span{align-self:stretch;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.row-2{border-top:0}
+
+/* 海报垫底，文字用白色底框 */
+.feature{position:relative;min-height:88svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:12px;padding:var(--pad);border-bottom:var(--l);overflow:hidden}
+.feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feature h2,.fb>*{position:relative;background:#fff;color:#000}
+.feature h2{font-size:clamp(72px,13vw,210px);padding:.08em .08em .04em;max-width:100%}
+.fb{display:flex;flex-wrap:wrap;gap:12px}
+.fb>*{padding:12px 18px}
+.track-wrap{scrollbar-width:none;-ms-overflow-style:none}
+.track-wrap::-webkit-scrollbar{display:none}
 </style>
 </head>
 <body>
@@ -148,20 +165,9 @@ nav{display:flex;justify-content:space-between}
 </header>
 <div class="ticker" aria-hidden="true"><div><span>Unlimited.</span><span>STEO Studio</span><span>Unlimited.</span><span>STEO Studio</span><span>Unlimited.</span><span>STEO Studio</span><span>Unlimited.</span><span>STEO Studio</span><span>Unlimited.</span><span>STEO Studio</span><span>Unlimited.</span><span>STEO Studio</span><span>Unlimited.</span><span>STEO Studio</span><span>Unlimited.</span><span>STEO Studio</span></div><div><span>Unlimited.</span><span>STEO Studio</span><span>Unlimited.</span><span>STEO Studio</span><span>Unlimited.</span><span>STEO Studio</span><span>Unlimited.</span><span>STEO Studio</span><span>Unlimited.</span><span>STEO Studio</span><span>Unlimited.</span><span>STEO Studio</span><span>Unlimited.</span><span>STEO Studio</span><span>Unlimited.</span><span>STEO Studio</span></div></div>
 <section class="split about" id="self-intro"><h2 id="intro"><span>Self<br>Introduction</span></h2><div><p>Know every thing about me.</p><a class="link" href="SelfIntroduction.html">Discover Steele</a></div></section>
-<section id="portfolio"><div class="head"><h2>Portfolio</h2><a class="link" href="portfolio.html">View Full Works</a></div>
+<section id="portfolio"><div class="feature"><img src="cvbnmnbvbn.jpg" alt="Gintama Picture">
+<h2>Portfolio</h2><div class="fb"><a class="link" href="portfolio.html">View Full Works</a></div></div>
 <div class="port-tracks">
-    <div data-lenis-prevent-horizontal class="track-wrap row-1">
-      <div class="track">
-        <div class="p-card n1" onclick="openWork('work1', this)" data-title="Running Up That Hill" data-tag="Poster   2025.11" data-desc="A Poster for Running Up That Hill lyric." data-link="#"><div class="co"><img loading="lazy" decoding="async" src="ghunbh.jpg" alt="Running Up That Hill"></div><div class="cl"><h4>Running Up That Hill</h4><span>Poster   2025.11</span></div></div>
-        <div class="p-card n2" onclick="openWork('work1', this)" data-title="Persuasion & Bias" data-tag="PPT   2026.1" data-desc="A PPT for Persuasion & Bias." data-link="#"><div class="co"><img loading="lazy" decoding="async" src="zxcfguytfgh.jpg" alt="Persuasion & Bias"></div><div class="cl"><h4>Persuasion & Bias</h4><span>PPT   2026.1</span></div></div>
-        <div class="p-card n3" onclick="openWork('work1', this)" data-title="EVERYDAY USE Collage" data-tag="Poster   2026.4" data-desc="A homework collage to design a poster connected with Ms.Dee." data-link="#"><div class="co"><img loading="lazy" decoding="async" src="IMG_9718.JPG" alt="EVERYDAY USE Collage"></div><div class="cl"><h4>EVERYDAY USE Collage</h4><span>Poster   2026.4</span></div></div>
-        <div class="p-card n4" onclick="openWork('work1', this)" data-title="THE MARK Book Cover" data-tag="Cover   2026.5" data-desc="Design for the novel 'THE MARK'." data-link="#"><div class="co"><img loading="lazy" decoding="async" src="8978.jpg" alt="THE MARK Book Cover"></div><div class="cl"><h4>THE MARK Book Cover</h4><span>Cover   2026.5</span></div></div>
-        <div class="p-card n5" onclick="openWork('work1', this)" data-title="Outdoor Safety Essentials" data-tag="Poster   2026.4" data-desc="A poster for outdoor safety essentials." data-link="#"><div class="co"><img loading="lazy" decoding="async" src="gyui87.jpg" alt="Outdoor Safety Essentials"></div><div class="cl"><h4>Outdoor Safety Essentials</h4><span>Poster   2026.4</span></div></div>
-        <div class="p-card n6" onclick="openWork('work1', this)" data-title="Disney VS. Netflix" data-tag="PPT   2025.12" data-desc="A presentation to show why Disney is better than Netflix." data-link="#"><div class="co"><img loading="lazy" decoding="async" src="hgyutrfdghju.jpg" alt="Disney VS. Netflix"></div><div class="cl"><h4>Disney VS. Netflix</h4><span>PPT   2025.12</span></div></div>
-        <div class="p-card n7" onclick="openWork('work1', this)" data-title="Gintama Picture" data-tag="Poster   2026.4" data-desc="A poster to show Happy wedding." data-link="#"><div class="co"><img loading="lazy" decoding="async" src="cvbnmnbvbn.jpg" alt="Gintama Picture"></div><div class="cl"><h4>Gintama Picture</h4><span>Poster   2026.4</span></div></div>
-        <div class="p-card n8" onclick="openWork('work1', this)" data-title="School Anniversary Logo" data-tag="Logo   2026.1" data-desc="A logo for the school anniversary event, even it not be chosen." data-link="#"><div class="co"><img loading="lazy" decoding="async" src="yuiook.jpg" alt="School Anniversary Logo"></div><div class="cl"><h4>School Anniversary Logo</h4><span>Logo   2026.1</span></div></div>
-      </div>
-    </div>
     <div data-lenis-prevent-horizontal class="track-wrap row-2">
       <div  class="track">
         <div class="p-card n5" onclick="openWork('work1', this)" data-title="Damn Love" data-tag="Video   2026.3" data-desc="作品描述。" data-link="#"><div class="co"><img loading="lazy" decoding="async" src="vgy89ij.jpg" alt="Damn Love"></div><div class="cl"><h4>Damn Love</h4><span>Video   2026.3</span></div></div>
